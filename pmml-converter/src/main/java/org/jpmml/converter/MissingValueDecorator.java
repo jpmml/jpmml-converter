@@ -58,8 +58,8 @@ public class MissingValueDecorator extends Decorator {
 	@Override
 	public void decorate(MiningField miningField){
 		miningField
-			.setMissingValueTreatment(getMissingValueTreatment())
-			.setMissingValueReplacement(getMissingValueReplacement());
+			.setMissingValueReplacement(getMissingValueReplacement())
+			.setMissingValueTreatment(getMissingValueTreatment());
 	}
 
 	@Override

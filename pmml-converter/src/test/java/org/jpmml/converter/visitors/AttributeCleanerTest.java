@@ -51,11 +51,11 @@ public class AttributeCleanerTest {
 			.addMiningFields(miningField);
 
 		OutputField outputField = new OutputField()
-			.setFinalResult(Boolean.TRUE)
-			.setMultiValued(OutputField.MultiValued.ZERO);
+			.setMultiValued(OutputField.MultiValued.ZERO)
+			.setFinalResult(Boolean.TRUE);
 
-		assertEquals(Boolean.TRUE, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_FINALRESULT, outputField));
 		assertEquals(OutputField.MultiValued.ZERO, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_MULTIVALUED, outputField));
+		assertEquals(Boolean.TRUE, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_FINALRESULT, outputField));
 
 		Output output = new Output()
 			.addOutputFields(outputField);
@@ -88,8 +88,8 @@ public class AttributeCleanerTest {
 		assertEquals(MiningField.UsageType.ACTIVE, miningField.getUsageType());
 		assertEquals(OutlierTreatmentMethod.AS_MISSING_VALUES, miningField.getOutlierTreatment());
 
-		assertEquals((Boolean)null, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_FINALRESULT, outputField));
 		assertEquals((String)null, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_MULTIVALUED, outputField));
+		assertEquals((Boolean)null, ReflectionUtil.getFieldValue(PMMLAttributes.OUTPUTFIELD_FINALRESULT, outputField));
 
 		assertEquals(Boolean.TRUE, outputField.isFinalResult());
 		assertEquals(OutputField.MultiValued.ZERO, outputField.getMultiValued());

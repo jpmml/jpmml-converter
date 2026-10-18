@@ -91,8 +91,8 @@ public class PayloadManager {
 
 		if(targetField != null){
 			scoreDistribution = new ComplexScoreDistribution(value, recordCount)
-				.setProbability(probability)
-				.setTargetField(targetField);
+				.setTargetField(targetField)
+				.setProbability(probability);
 		} else
 
 		{
