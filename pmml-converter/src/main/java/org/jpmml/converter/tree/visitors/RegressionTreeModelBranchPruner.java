@@ -22,21 +22,21 @@ import org.dmg.pmml.MiningFunction;
 import org.dmg.pmml.tree.Node;
 import org.dmg.pmml.tree.TreeModel;
 
-public class ClassificationTreeModelPruner extends TreeModelPruner {
+public class RegressionTreeModelBranchPruner extends TreeModelBranchPruner {
 
-	public ClassificationTreeModelPruner(){
-		super(MiningFunction.CLASSIFICATION);
+	public RegressionTreeModelBranchPruner(){
+		super(MiningFunction.REGRESSION);
 	}
 
 	@Override
 	protected void mergeNode(Node parentNode, Node node){
 		clearDefaultChild(parentNode);
 		clearScore(parentNode);
-		clearScoreDistributions(parentNode);
+		clearScores(parentNode);
 
 		initDefaultChild(parentNode, node);
 		initScore(parentNode, node);
-		initScoreDistributions(parentNode, node);
+		initScores(parentNode, node);
 
 		replaceChildWithGrandchildren(parentNode, node);
 	}

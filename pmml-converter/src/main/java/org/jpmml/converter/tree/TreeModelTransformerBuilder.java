@@ -28,17 +28,18 @@ import org.jpmml.converter.ConfigurationException;
 import org.jpmml.converter.ExceptionUtil;
 import org.jpmml.converter.ModelTransformer;
 import org.jpmml.converter.ModelTransformerBuilder;
+import org.jpmml.converter.tree.visitors.ClassificationTreeModelBranchPruner;
 import org.jpmml.converter.tree.visitors.ClassificationTreeModelCompactor;
 import org.jpmml.converter.tree.visitors.ClassificationTreeModelFlattener;
-import org.jpmml.converter.tree.visitors.ClassificationTreeModelPruner;
 import org.jpmml.converter.tree.visitors.NodeIdCleaner;
 import org.jpmml.converter.tree.visitors.NodeRecordCountCleaner;
+import org.jpmml.converter.tree.visitors.RegressionTreeModelBranchPruner;
 import org.jpmml.converter.tree.visitors.RegressionTreeModelCompactor;
 import org.jpmml.converter.tree.visitors.RegressionTreeModelFlattener;
-import org.jpmml.converter.tree.visitors.RegressionTreeModelPruner;
+import org.jpmml.converter.tree.visitors.TreeModelBranchPruner;
 import org.jpmml.converter.tree.visitors.TreeModelCompactor;
 import org.jpmml.converter.tree.visitors.TreeModelFlattener;
-import org.jpmml.converter.tree.visitors.TreeModelPruner;
+import org.jpmml.converter.tree.visitors.TreeModelLeafPruner;
 
 /**
  * @see HasTreeModelOptions
@@ -78,14 +79,20 @@ public class TreeModelTransformerBuilder extends ModelTransformerBuilder {
 		}
 	}
 
-	protected TreeModelPruner createPruner(){
+	protected TreeModelLeafPruner createLeafPruner(){
+		MiningFunction miningFunction = getMiningFunction();
+
+		return new TreeModelLeafPruner(miningFunction);
+	}
+
+	protected TreeModelBranchPruner createBranchPruner(){
 		MiningFunction miningFunction = getMiningFunction();
 
 		switch(miningFunction){
 			case CLASSIFICATION:
-				return new ClassificationTreeModelPruner();
+				return new ClassificationTreeModelBranchPruner();
 			case REGRESSION:
-				return new RegressionTreeModelPruner();
+				return new RegressionTreeModelBranchPruner();
 			default:
 				throw new IllegalArgumentException();
 		}
@@ -98,6 +105,10 @@ public class TreeModelTransformerBuilder extends ModelTransformerBuilder {
 		ModelTransformer result = new ModelTransformer(){
 		};
 
+		if(isEnabled(HasTreeModelOptions.OPTION_PRUNE)){
+			result.add(createLeafPruner());
+		} // End if
+
 		if(isEnabled(HasTreeModelOptions.OPTION_COMPACT)){
 			result.add(createCompactor());
 		} // End if
@@ -107,7 +118,7 @@ public class TreeModelTransformerBuilder extends ModelTransformerBuilder {
 		} // End if
 
 		if(isEnabled(HasTreeModelOptions.OPTION_PRUNE)){
-			result.add(createPruner());
+			result.add(createBranchPruner());
 		} // End if
 
 		if(isDisabled(HasTreeModelOptions.OPTION_NODE_ID)){

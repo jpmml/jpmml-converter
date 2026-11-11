@@ -30,9 +30,10 @@ import org.jpmml.converter.ConfigurationException;
 import org.jpmml.converter.ModelTransformer;
 import org.jpmml.converter.tree.visitors.NodeIdCleaner;
 import org.jpmml.converter.tree.visitors.NodeRecordCountCleaner;
+import org.jpmml.converter.tree.visitors.RegressionTreeModelBranchPruner;
 import org.jpmml.converter.tree.visitors.RegressionTreeModelCompactor;
 import org.jpmml.converter.tree.visitors.RegressionTreeModelFlattener;
-import org.jpmml.converter.tree.visitors.RegressionTreeModelPruner;
+import org.jpmml.converter.tree.visitors.TreeModelLeafPruner;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,13 +60,14 @@ public class TreeModelTransformerBuilderTest {
 
 		modelTransformer = builder.build();
 
-		assertEquals(5, modelTransformer.size());
+		assertEquals(6, modelTransformer.size());
 
-		checkVisitor(RegressionTreeModelCompactor.class, modelTransformer.get(0));
-		checkVisitor(RegressionTreeModelFlattener.class, modelTransformer.get(1));
-		checkVisitor(RegressionTreeModelPruner.class, modelTransformer.get(2));
-		checkVisitor(NodeIdCleaner.class, modelTransformer.get(3));
-		checkVisitor(NodeRecordCountCleaner.class, modelTransformer.get(4));
+		checkVisitor(TreeModelLeafPruner.class, modelTransformer.get(0));
+		checkVisitor(RegressionTreeModelCompactor.class, modelTransformer.get(1));
+		checkVisitor(RegressionTreeModelFlattener.class, modelTransformer.get(2));
+		checkVisitor(RegressionTreeModelBranchPruner.class, modelTransformer.get(3));
+		checkVisitor(NodeIdCleaner.class, modelTransformer.get(4));
+		checkVisitor(NodeRecordCountCleaner.class, modelTransformer.get(5));
 	}
 
 	@Test
@@ -76,7 +78,7 @@ public class TreeModelTransformerBuilderTest {
 
 		ModelTransformer modelTransformer = builder.build();
 
-		assertEquals(2, modelTransformer.size());
+		assertEquals(3, modelTransformer.size());
 
 		builder = createBuilder(defaults)
 			.putOption(HasTreeModelOptions.OPTION_NODE_ID, Boolean.TRUE);

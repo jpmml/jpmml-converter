@@ -33,7 +33,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class TreeModelPrunerTest extends TreeModelTransformerTest {
+public class TreeModelBranchPrunerTest extends TreeModelTransformerTest {
 
 	@Test
 	public void pruneFalse(){
@@ -46,7 +46,7 @@ public class TreeModelPrunerTest extends TreeModelTransformerTest {
 
 		TreeModel treeModel = createRegressionTreeModel(TreeModel.MissingValueStrategy.DEFAULT_CHILD, root);
 
-		TreeModelPruner pruner = new RegressionTreeModelPruner();
+		TreeModelBranchPruner pruner = new RegressionTreeModelBranchPruner();
 
 		prune(pruner, treeModel);
 
@@ -87,7 +87,7 @@ public class TreeModelPrunerTest extends TreeModelTransformerTest {
 
 		TreeModel treeModel = createRegressionTreeModel(TreeModel.MissingValueStrategy.NONE, root);
 
-		TreeModelPruner pruner = new RegressionTreeModelPruner();
+		TreeModelBranchPruner pruner = new RegressionTreeModelBranchPruner();
 
 		prune(pruner, treeModel);
 
@@ -121,13 +121,13 @@ public class TreeModelPrunerTest extends TreeModelTransformerTest {
 
 		TreeModel treeModel = createRegressionTreeModel(TreeModel.MissingValueStrategy.NONE, root);
 
-		TreeModelPruner classificationPruner = new ClassificationTreeModelPruner();
+		TreeModelBranchPruner classificationPruner = new ClassificationTreeModelBranchPruner();
 
 		prune(classificationPruner, treeModel);
 
 		assertEquals(Collections.singletonList(child), parent.getNodes());
 
-		TreeModelPruner regressionPruner = new RegressionTreeModelPruner();
+		TreeModelBranchPruner regressionPruner = new RegressionTreeModelBranchPruner();
 
 		prune(regressionPruner, treeModel);
 
@@ -188,7 +188,7 @@ public class TreeModelPrunerTest extends TreeModelTransformerTest {
 	}
 
 	static
-	private void prune(TreeModelPruner pruner, TreeModel treeModel){
+	private void prune(TreeModelBranchPruner pruner, TreeModel treeModel){
 		pruner.applyTo(treeModel);
 	}
 }

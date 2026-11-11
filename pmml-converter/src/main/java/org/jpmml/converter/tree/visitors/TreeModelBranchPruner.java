@@ -29,12 +29,12 @@ import org.dmg.pmml.tree.Node;
 import org.jpmml.model.ReflectionUtil;
 
 abstract
-public class TreeModelPruner extends TreeModelTransformer {
+public class TreeModelBranchPruner extends TreeModelTransformer {
 
-	public TreeModelPruner(){
+	public TreeModelBranchPruner(){
 	}
 
-	public TreeModelPruner(MiningFunction miningFunction){
+	public TreeModelBranchPruner(MiningFunction miningFunction){
 		super(miningFunction);
 	}
 

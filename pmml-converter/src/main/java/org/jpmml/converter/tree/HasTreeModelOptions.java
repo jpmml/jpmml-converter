@@ -26,9 +26,10 @@ import org.jpmml.converter.HasModelOptions;
 import org.jpmml.converter.HasNativeConfiguration;
 import org.jpmml.converter.tree.visitors.NodeIdCleaner;
 import org.jpmml.converter.tree.visitors.NodeRecordCountCleaner;
+import org.jpmml.converter.tree.visitors.TreeModelBranchPruner;
 import org.jpmml.converter.tree.visitors.TreeModelCompactor;
 import org.jpmml.converter.tree.visitors.TreeModelFlattener;
-import org.jpmml.converter.tree.visitors.TreeModelPruner;
+import org.jpmml.converter.tree.visitors.TreeModelLeafPruner;
 
 public interface HasTreeModelOptions extends HasModelOptions, HasNativeConfiguration {
 
@@ -53,7 +54,8 @@ public interface HasTreeModelOptions extends HasModelOptions, HasNativeConfigura
 	String OPTION_NODE_RECORDCOUNT = "node_record_count";
 
 	/**
-	 * @see TreeModelPruner
+	 * @see TreeModelBranchPruner
+	 * @see TreeModelLeafPruner
 	 */
 	String OPTION_PRUNE = "prune";
 
