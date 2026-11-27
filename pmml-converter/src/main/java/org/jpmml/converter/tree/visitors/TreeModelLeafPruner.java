@@ -108,25 +108,7 @@ public class TreeModelLeafPruner extends TreeModelTransformer {
 		List<Score> scores = node.requireScores();
 		List<Score> parentScores = parentNode.requireScores();
 
-		if(scores.size() != parentScores.size()){
-			return false;
-		}
-
-		for(int i = 0; i < scores.size(); i++){
-			Score score = scores.get(i);
-			Score parentScore = parentScores.get(i);
-
-			if(!hasSameScore(parentScore, score)){
-				return false;
-			}
-		}
-
-		return true;
-	}
-
-	static
-	private boolean hasSameScore(Score parentScore, Score score){
-		return ReflectionUtil.equals(score, parentScore);
+		return ReflectionUtil.equals(scores, parentScores);
 	}
 
 	static
